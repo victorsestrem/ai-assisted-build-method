@@ -44,8 +44,8 @@ AI agents make it cheap to start a project and expensive to keep it coherent. Ea
 ## Results
 
 - **2,175 entries in the release ledger across 36 projects**, each with what shipped, who approved it and how to undo it.
-- In one client system in staging: 2,900+ automated tests, SHA-tagged images, encrypted backups with a rehearsed restore, and a penetration test with no critical, high or medium findings.
-- In a CRM built with this method for an events company: 74 data models, 126 migrations, 3,600+ commits in four months, 540+ merged pull requests, and tag-based deploys with a separate staging environment.
+- In one client system in staging: 2,900+ automated tests, SHA-tagged images, encrypted backups with a rehearsed restore, and an authorized security test, run by me with AI, with no critical, high or medium findings.
+- In a CRM built with this method for an events company, in full use by its sales, marketing and finance teams: 74 data models, 126 migrations and tag-based deploys with a separate staging environment.
 
 ## Limits, stated honestly
 
