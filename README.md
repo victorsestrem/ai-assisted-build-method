@@ -1,7 +1,7 @@
 # AI-Assisted Build Method: From Requirement to Rollback
 
 > The method I use to build systems with AI coding agents: testable acceptance criteria before any code, one standard project scaffold, a layered architecture with seven rules a reviewer can check, a builder and a separate read-only auditor, a ledger for every release with its rollback command, deploys with a known way back, and backups with a tested restore.
-> **Source code is private.** This repository documents the method; a live walkthrough is available on request.
+> **Source code is private.** This repository documents the method; a walkthrough with sanitized demo data is available on request.
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-skills_%26_subagents-D97757)
 ![Cursor](https://img.shields.io/badge/Cursor-mirror_rules-000000)
@@ -25,7 +25,7 @@ AI agents make it cheap to start a project and expensive to keep it coherent. Ea
 3. **Same scaffold every time.** Every repository starts with a short `AGENTS.md` (one source for Claude and Cursor, capped at 200 lines), rules scoped by folder so they load only where they apply, a `docs/` folder with specs, a one-line-per-decision log, lessons learned, and an improvement inbox. The scaffold also brings a pull request template (what changes, how to test, proof it works, risks, how to undo) and a CI template that runs lint, build and tests on every pull request.
 4. **Architecture a reviewer can check.** New web systems group code by feature: a thin route layer, then an action that validates input, a service that holds business rules and transactions, and a repository that is the only place that touches the database. Seven rules, one line each, go into every project, for example: pages never talk to the database; configuration is read only in one validated `env` module; external services go through gateways with a timeout on every call; jobs and webhooks must not write twice if they run twice; one feature uses another only through its public `index`; server-only modules fail the build if imported by the UI.
 5. **Builder, auditor, fixer.** A builder subagent implements inside the declared scope. For risky work (security, login and permissions, payments, migrations, third-party APIs, architecture) a separate auditor subagent reviews the diff in a fresh context. It cannot edit files, checks the acceptance criteria first, scores each finding, and hands the list to a fixer that applies only what was found.
-6. **Release ledger.** Every push, merge and deploy is recorded in the project's `docs/SUBIDAS.md`: date, what went out, who approved it, what the review said, and the exact command to undo it. Pushes need an explicit, one-time release from the owner.
+6. **Deployment log.** Every push, merge and deploy is recorded in the project's `docs/SUBIDAS.md`: date, what went out, who approved it, what the review said, and the exact command to undo it. Pushes need an explicit, one-time release from the owner.
 7. **Deploy with a known way back.** Build in CI, not on the server. Health checks before traffic switches, migrations written as expand, migrate, contract so the old version keeps working during the switch, and the current image or release noted before every deploy so rollback is one step. Retention keeps the rollback target and prunes the rest, so the disk does not fill up.
 8. **Backups with a tested restore.** Database dumps on a 7 daily, 4 weekly, 6 monthly rotation, encrypted before they leave the server, with data never stored in Git. A backup that has not been restored is not counted as a backup.
 9. **Quality and improvement loops.** Higher-risk projects get an audit report with stable finding IDs and a retest (see the QA and security case study), and every project has an inbox where an improvement engine proposes changes that only a human can approve (see the improvement inbox case study).
@@ -43,9 +43,9 @@ AI agents make it cheap to start a project and expensive to keep it coherent. Ea
 
 ## Results
 
-- **2,175 entries in the release ledger across 36 projects**, each with what shipped, who approved it and how to undo it.
-- In one client system in staging: 2,900+ automated tests, SHA-tagged images, encrypted backups with a rehearsed restore, and an authorized security test, run by me with AI, with no critical, high or medium findings.
-- In a CRM built with this method for an events company, in full use by its sales, marketing and finance teams: 74 data models, 126 migrations and tag-based deploys with a separate staging environment.
+- **2,175 entries in the deployment log across 36 projects**, each with what shipped, who approved it and how to undo it.
+- In one client system in staging: 2,700+ automated tests, SHA-tagged images, encrypted backups with a rehearsed restore, and an external, non-destructive security test, run by me with AI, with no critical, high or medium findings.
+- In a CRM built with this method for an events company, fully adopted by its sales, marketing and finance teams: 74 data models, 126 migrations and tag-based deploys with a separate staging environment.
 
 ## Limits, stated honestly
 
